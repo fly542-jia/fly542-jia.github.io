@@ -261,20 +261,8 @@
             <button type="button" data-family-note-toggle aria-expanded="false" aria-controls="family-kinship-note">查看说明</button>
           </p>
         </div>
-        <div id="family-kinship-note" class="family-kinship-note" role="region" aria-label="说明" aria-hidden="true">
-          <dl>
-            <div>
-              <dt>本族</dt>
-              <dd>王友林及其子孙，包括女儿和女儿的子女，不包括配偶。</dd>
-            </div>
-            <div>
-              <dt>姻亲</dt>
-              <dd>娶进门的夫人，以及女儿的丈夫。</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-      <div class="family-summary-pairs" data-family-pairs hidden>
+        <div class="family-summary-side">
+          <div class="family-summary-pairs" data-family-pairs hidden>
         <div class="family-summary-pair">
           <div class="family-summary-labels">
             <span>本族 <span class="family-summary-num" data-family-kin></span> 位</span>
@@ -295,6 +283,20 @@
             <span class="family-summary-minor" data-family-deceased-bar></span>
           </div>
         </div>
+          </div>
+          <div id="family-kinship-note" class="family-kinship-note" role="region" aria-label="说明" aria-hidden="true">
+            <dl>
+              <div>
+                <dt>本族</dt>
+                <dd>王友林及其子孙，包括女儿和女儿的子女，不包括配偶。</dd>
+              </div>
+              <div>
+                <dt>姻亲</dt>
+                <dd>娶进门的夫人，以及女儿的丈夫。</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -311,7 +313,6 @@
         <label class="family-branch">代数 <select data-family-generation></select></label>
         <label class="family-branch">支系 <select data-family-branch><option value="">全部支系</option></select></label>
       </div>
-      <a href="#family-member-profile">成员资料</a>
     </div>
     <div class="family-pager" data-family-pager hidden>
       <button type="button" data-generation-step="-1">前一代</button>

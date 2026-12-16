@@ -384,6 +384,11 @@ async function loadTree(container) {
         highlightSelection();
         renderMember();
       });
+      button.addEventListener('dblclick', () => {
+        const profile = find('#family-member-profile');
+        profile.scrollIntoView({ block: 'start' });
+        profile.focus({ preventScroll: true });
+      });
       card.append(button);
     }
     nodeLayer.append(card);
@@ -422,10 +427,8 @@ async function loadTree(container) {
     const touch = window.matchMedia('(pointer: coarse)').matches;
     const buttonSize = touch ? 44 : 28;
     const connectorSpace = buttonSize + 8;
-    const possibleColumns = Math.max(1, Math.floor(available / (connectorSpace + 64)));
-    const pageColumns = available < 500 ? Math.min(3, possibleColumns) : possibleColumns;
-    const columns = vertical ? branchDepth : Math.min(branchDepth, pageColumns);
-    const maxStart = branchDepth - columns;
+    const columns = branchDepth;
+    const maxStart = 0;
     const selected = units.get(state.member);
     if (!vertical && (anchor || follow || columns !== lastColumns)) {
       const depth = anchor ? anchor.depth + Number(revealNext && columns > 1) : selected.depth;
@@ -444,9 +447,11 @@ async function loadTree(container) {
 
     const railWidth = 51;
     const levelStep = touch ? 144 : 110;
-    const width = vertical ? Math.max(available, railWidth + lanes * 113) : available;
+    const minColumn = connectorSpace + (touch ? 88 : 72);
+    const horizontalColumnWidth = Math.max(minColumn, available / Math.max(columns, 1));
+    const width = vertical ? Math.max(available, railWidth + lanes * 113) : Math.max(available, columns * horizontalColumnWidth);
     const laneWidth = (width - railWidth) / lanes;
-    const columnWidth = width / columns;
+    const columnWidth = vertical ? width / columns : horizontalColumnWidth;
     const laneStep = touch ? 99 : (columnWidth - connectorSpace < 100 ? 78 : 67);
     const height = vertical ? branchDepth * levelStep + connectorSpace / 2 : Math.max(180, lanes * laneStep + 43);
     chart.style.width = `${width}px`;

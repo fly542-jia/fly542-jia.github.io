@@ -74,6 +74,8 @@
   padding: 10px clamp(9px, 2vw, 20px);
 }
 .family-heading {
+  position: relative;
+  z-index: 2;
   padding: 10px clamp(9px, 2vw, 20px);
   border-bottom: 1px solid var(--family-border);
 }
@@ -82,9 +84,10 @@
 .family-summary-top {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  column-gap: 18px;
+  align-items: center;
+  column-gap: 28px;
 }
+.family-summary-side { position: relative; min-width: 0; }
 .family-summary-total {
   display: flex;
   flex-wrap: wrap;
@@ -104,15 +107,18 @@
 }
 .family-tree .family-summary-total button[aria-expanded="true"] { text-decoration-thickness: 2px; }
 .family-kinship-note {
-  justify-self: start;
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  top: calc(100% + 8px);
+  box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
-  min-width: 0;
-  margin: 2px 0;
   padding: 6px 10px;
   border: 1px solid var(--family-border);
   border-radius: 8px;
   background: var(--family-card);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 12%);
   font-size: 12px;
 }
 .family-kinship-note:not(.is-open) { visibility: hidden; }
@@ -126,7 +132,7 @@
 }
 .family-kinship-note dt { margin: 0; font-weight: 500; }
 .family-kinship-note dd { min-width: 0; color: var(--family-muted); overflow-wrap: break-word; }
-.family-summary-pairs { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 10px; }
+.family-summary-pairs { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .family-summary-pair { flex: 1 1 200px; min-width: 0; }
 .family-summary-labels {
   display: flex;
@@ -149,15 +155,13 @@
 .family-summary-major { background: var(--family-line); }
 .family-summary-minor { background: var(--family-accent); }
 @media (max-width: 640px) {
-  .family-summary-top { grid-template-columns: minmax(0, 1fr); }
-  .family-kinship-note:not(.is-open) { display: none; }
+  .family-summary-top { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
 }
 .family-tree [data-family-status] { padding: 10px; }
 .family-tree [data-family-fallback] { max-width: 100%; height: auto; }
 .family-orientation, .family-profile-tabs { display: flex; gap: 5px; }
 .family-branch-filters { display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .family-branch { display: flex; align-items: center; gap: 6px; margin: 0; }
-.family-toolbar a { margin-inline-start: auto; padding-block: 5px; }
 .family-pager { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 7px 10px; }
 .family-pager span { color: var(--family-muted); text-align: center; }
 .family-tree .family-scroll-hint { margin: 0 10px 6px; }
@@ -166,7 +170,8 @@
   overflow: auto;
   max-height: min(650px, 76vh);
   min-width: 0;
-  scrollbar-gutter: stable;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
   border-block: 1px solid var(--family-border);
 }
 .family-chart { position: relative; min-height: 180px; isolation: isolate; }
@@ -350,7 +355,6 @@
 
 @media (max-width: 620px) {
   .family-profile { grid-template-columns: minmax(0, 1fr); }
-  .family-toolbar a { margin-inline-start: 0; }
 }
 @media (pointer: coarse) {
   .family-tree :is(.family-toolbar, .family-pager, .family-profile-tabs, .family-memory-pager) :is(button, select, .family-page-number) { min-height: 44px; }
