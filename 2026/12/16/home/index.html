@@ -65,6 +65,7 @@
 
 
 
+  
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
@@ -87,8 +88,9 @@
 <body>
   
 
-  <header>
-    
+  
+    <header>
+      
 
 <div class="header-inner" style="height: 70vh;">
   <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
@@ -215,7 +217,8 @@
 
 </div>
 
-  </header>
+    </header>
+  
 
   <main>
     
@@ -249,9 +252,50 @@
 
 <section class="family-tree" data-family-tree data-records-url="/family/records.json" aria-labelledby="family-tree-title">
   <div class="family-heading">
-    <div>
-      <h2 id="family-tree-title">王氏家谱</h2>
-      <p data-family-count hidden></p>
+    <div class="family-summary">
+      <div class="family-summary-top">
+        <div class="family-summary-intro">
+          <h2 id="family-tree-title">王氏家谱</h2>
+          <p class="family-summary-total" data-family-total hidden>
+            <span data-family-count></span>
+            <button type="button" data-family-note-toggle aria-expanded="false" aria-controls="family-kinship-note">查看说明</button>
+          </p>
+        </div>
+        <div id="family-kinship-note" class="family-kinship-note" role="region" aria-label="说明" aria-hidden="true">
+          <dl>
+            <div>
+              <dt>本族</dt>
+              <dd>王友林及其子孙，包括女儿和女儿的子女，不包括配偶。</dd>
+            </div>
+            <div>
+              <dt>姻亲</dt>
+              <dd>娶进门的夫人，以及女儿的丈夫。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="family-summary-pairs" data-family-pairs hidden>
+        <div class="family-summary-pair">
+          <div class="family-summary-labels">
+            <span>本族 <span class="family-summary-num" data-family-kin></span> 位</span>
+            <span class="is-complement">姻亲 <span class="family-summary-num" data-family-affine></span> 位</span>
+          </div>
+          <div class="family-summary-bar" aria-hidden="true">
+            <span class="family-summary-major" data-family-kin-bar></span>
+            <span class="family-summary-minor" data-family-affine-bar></span>
+          </div>
+        </div>
+        <div class="family-summary-pair">
+          <div class="family-summary-labels">
+            <span>在世 <span class="family-summary-num" data-family-living></span> 位</span>
+            <span class="is-complement">已故 <span class="family-summary-num" data-family-deceased></span> 位</span>
+          </div>
+          <div class="family-summary-bar" aria-hidden="true">
+            <span class="family-summary-major" data-family-living-bar></span>
+            <span class="family-summary-minor" data-family-deceased-bar></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <p data-family-status role="status" hidden></p>
@@ -285,19 +329,34 @@
 
     <section class="family-profile" id="family-member-profile" aria-labelledby="family-member-name" tabindex="-1">
       <div class="family-summary" aria-live="polite">
-        <p data-member-generation></p>
-        <h3 id="family-member-name" data-member-name></h3>
+        <div class="family-summary-heading">
+          <h3 id="family-member-name" data-member-name></h3>
+          <span class="family-deceased-mark" data-member-deceased hidden>已故</span>
+          <span class="family-member-generation" data-member-generation></span>
+        </div>
         <dl data-member-facts></dl>
       </div>
       <div class="family-memories">
-        <div class="family-profile-tabs" role="group" aria-label="成员资料视图">
-          <button type="button" data-member-view="timeline" aria-controls="family-member-timeline" aria-pressed="true">生平记事</button>
-          <button type="button" data-member-view="album" aria-controls="family-member-album" aria-pressed="false">相册</button>
+        <div class="family-memories-header">
+          <div class="family-profile-tabs" role="group" aria-label="成员资料视图">
+            <button type="button" data-member-view="timeline" aria-controls="family-member-timeline" aria-pressed="true">生平记事</button>
+            <button type="button" data-member-view="album" aria-controls="family-member-album" aria-pressed="false">相册</button>
+          </div>
+          <div data-member-pager></div>
         </div>
         <div id="family-member-timeline" data-member-timeline></div>
         <div id="family-member-album" data-member-album hidden></div>
       </div>
     </section>
+    <dialog class="family-bio-dialog" data-bio-dialog aria-labelledby="family-bio-title">
+      <div class="family-bio-dialog-header">
+        <h3 id="family-bio-title" data-bio-title></h3>
+        <form method="dialog">
+          <button type="submit" autofocus>关闭</button>
+        </form>
+      </div>
+      <div class="family-bio-full" data-bio-full tabindex="0" role="region" aria-label="简介全文"></div>
+    </dialog>
   </div>
 </section>
 

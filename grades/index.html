@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-default-color-scheme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,38 +7,94 @@
   <title>成绩趋势 - 王海斌-胡惠莉家庭记录</title>
   <link rel="icon" href="/img/fluid.png">
   <link rel="stylesheet" href="/grades/grades.css">
+  <link rel="stylesheet" href="/css/section-header.css">
+  <script type="module" src="/js/section-header.js"></script>
   <script type="module" src="/grades/grades.js"></script>
 <meta name="generator" content="Hexo 6.3.0"></head>
 <body>
-  <nav class="grades-nav" aria-label="主导航">
-    <div class="grades-nav-inner">
-      <a class="grades-brand" href="/">王海斌-胡惠莉家庭记录</a>
-      <ul>
+  
+<header class="section-header" data-section-header>
+  <nav class="section-nav" data-section-nav aria-label="主导航">
+    <div class="section-nav-inner">
+      <a class="section-brand" href="/">王海斌-胡惠莉家庭记录</a>
+      <button class="section-icon-button section-menu-button" type="button" data-section-menu-button
+              aria-expanded="false" aria-controls="section-navigation" aria-label="切换导航">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="section-menu" id="section-navigation">
         
           
           
-          <li><a href="/" >首页</a></li>
+          <li><a href="/" >
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>
+            
+            首页
+          </a></li>
         
           
           
-          <li><a href="/family/" >王氏家谱</a></li>
+          <li><a href="/family/" >
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM4 16h6v5H4zM14 16h6v5h-6zM12 8v4m-5 4v-4h10v4"/></svg>
+            
+            王氏家谱
+          </a></li>
         
           
           
-          <li><a href="/grades/" aria-current="page">成绩趋势</a></li>
+          <li><a href="/grades/" aria-current="page">
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-5m6 5V8m6 9V3"/></svg>
+            
+            成绩趋势
+          </a></li>
         
           
           
-          <li><a href="/about/" >关于</a></li>
+          <li><a href="/about/" >
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1z"/></svg>
+            
+            关于
+          </a></li>
+        
+        
+          <li><button class="section-icon-button" type="button" data-section-search aria-label="搜索" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+          </button></li>
+        
+        
+          <li><button class="section-icon-button" type="button" data-section-theme aria-label="深色模式" aria-pressed="false">
+            <svg class="section-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>
+            <svg class="section-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+          </button></li>
         
       </ul>
     </div>
   </nav>
 
-  <header class="grades-banner">
-    <h1>成绩趋势</h1>
-    <p id="exam-period"></p>
-  </header>
+  <div class="section-banner">
+    <img class="section-banner-image" src="/img/default.png" alt="" loading="eager">
+    <div class="section-banner-content">
+      <h1>成绩趋势</h1>
+      <p class="section-banner-caption" id="exam-period"></p>
+    </div>
+  </div>
+
+  
+    <dialog class="section-search" data-section-search-dialog data-index-url="/local-search.xml" aria-labelledby="section-search-title">
+      <div class="section-search-heading">
+        <h2 id="section-search-title">站内搜索</h2>
+        <button type="button" data-section-search-close>关闭</button>
+      </div>
+      <label>关键词 <input type="search" data-section-search-input autofocus></label>
+      <p data-section-search-status role="status"></p>
+      <ul data-section-search-results></ul>
+    </dialog>
+  
+</header>
+
 
   <main class="grades-report" id="grades-main" data-records-url="/grades/records.csv" aria-busy="true">
     <div class="grades-filters" id="grades-controls" role="group" aria-label="选择孩子和年级" hidden>

@@ -6,8 +6,6 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   --page: light-dark(#eef1f5, #181c27);
-  --nav: light-dark(#2f4154, #1f3144);
-  --nav-ink: #f5f8fc;
   --surface: light-dark(#fff, #222a38);
   --ink: light-dark(#26374a, #e8eff8);
   --muted: light-dark(#576b81, #aabbd0);
@@ -35,31 +33,6 @@ button, select { font: inherit; color: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
 
-.grades-nav { background: var(--nav); color: var(--nav-ink); font-size: .875rem; }
-.grades-nav-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  min-height: 62px;
-  max-width: 1180px;
-  padding: 6px clamp(12px, 4vw, 42px);
-  margin-inline: auto;
-}
-.grades-nav a { color: inherit; text-decoration: none; }
-.grades-brand { font-size: 1.25rem; font-weight: 700; }
-.grades-nav ul { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0; margin: 0; list-style: none; }
-.grades-nav ul a { display: block; border-bottom: 2px solid transparent; padding: 8px 0 6px; }
-.grades-nav ul a:is([aria-current], :hover) { border-bottom-color: #b8d6fc; }
-.grades-banner {
-  padding: clamp(28px, 5vw, 50px) 14px clamp(47px, 7vw, 69px);
-  text-align: center;
-  background: linear-gradient(116deg, var(--nav), light-dark(#456580, #294a67));
-  color: var(--nav-ink);
-}
-.grades-banner h1 { font-size: 2rem; font-weight: 500; }
-.grades-banner p { min-block-size: 1.5em; margin-top: 4px; font-size: .875rem; opacity: .9; }
 .grades-report {
   position: relative;
   max-width: 1080px;
@@ -177,15 +150,6 @@ select {
 .grades-history th { color: var(--muted); font-weight: 550; }
 .grades-history td:first-child { overflow-wrap: anywhere; }
 .grades-history time { white-space: nowrap; }
-
-@media (max-width: 767px) {
-  .grades-nav { font-size: 1rem; }
-  .grades-banner h1 { font-size: 1.5rem; }
-}
-
-@media (max-width: 575px) {
-  .grades-banner h1 { font-size: 1.35rem; }
-}
 
 @media (max-width: 540px) {
   .grades-detail[data-difficulty="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,6 +1,16 @@
 const tree = document.querySelector('[data-family-tree]');
 
 if (tree) {
+  const noteToggle = tree.querySelector('[data-family-note-toggle]');
+  const note = tree.querySelector('#family-kinship-note');
+  if (noteToggle && note) {
+    noteToggle.addEventListener('click', () => {
+      const open = noteToggle.getAttribute('aria-expanded') !== 'true';
+      noteToggle.setAttribute('aria-expanded', String(open));
+      note.classList.toggle('is-open', open);
+      note.setAttribute('aria-hidden', String(!open));
+    });
+  }
   loadTree(tree).catch(error => {
     const status = tree.querySelector('[data-family-status]');
     status.textContent = '暂时无法加载互动家谱，可查看下方原家谱图。';
@@ -16,9 +26,101 @@ function element(tag, className, value) {
   return node;
 }
 
+function setShare(bar, value) {
+  bar.style.flex = `${value} 1 0px`;
+  bar.style.minWidth = value > 0 ? '4px' : '0px';
+}
+
 function generationName(depth) {
   const digit = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][depth];
   return `第${digit ?? depth + 1}代`;
+}
+
+function paginate(container, items, { pageSize, label, renderItems, page = { index: 0 }, pagerHost = container }) {
+  const count = Math.ceil(items.length / pageSize);
+  if (count <= 1) {
+    page.index = 0;
+    container.replaceChildren(renderItems(items));
+    return;
+  }
+
+  page.index = Math.min(page.index, count - 1);
+  const pager = element('div', 'family-memory-pagination');
+  const controls = element('div', 'family-memory-pager');
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', `${label}分页`);
+  const prev = element('button', '', '上一页');
+  const next = element('button', '', '下一页');
+  prev.type = next.type = 'button';
+  const field = element('input', 'family-page-number');
+  field.type = 'number';
+  field.inputMode = 'numeric';
+  field.min = '1';
+  field.max = String(count);
+  field.step = '1';
+  field.style.width = `${String(count).length + 2}ch`;
+  field.setAttribute('aria-label', `${label}页码，1 到 ${count} 页`);
+  const range = element('span', 'family-page-range');
+  range.append('第', field, `/ ${count} 页`);
+  const status = element('p', 'family-page-status');
+  status.setAttribute('role', 'status');
+  const list = element('div');
+  controls.append(prev, range, next);
+  pager.append(controls, status);
+  if (pagerHost === container) {
+    container.replaceChildren(pager, list);
+  } else {
+    pagerHost.replaceChildren(pager);
+    container.replaceChildren(list);
+  }
+
+  function updatePageNumber() {
+    field.value = String(page.index + 1);
+    status.classList.remove('is-error');
+    status.textContent = `第 ${page.index + 1} 页，共 ${count} 页`;
+  }
+
+  function renderPage() {
+    const start = page.index * pageSize;
+    list.replaceChildren(renderItems(items.slice(start, start + pageSize)));
+    updatePageNumber();
+    prev.disabled = page.index === 0;
+    next.disabled = page.index === count - 1;
+  }
+  function goToPage() {
+    const number = field.valueAsNumber;
+    if (!/^[0-9]+$/.test(field.value) || !field.validity.valid) {
+      field.value = String(page.index + 1);
+      status.classList.add('is-error');
+      status.textContent = `请输入 1 到 ${count} 的整数。`;
+      return;
+    }
+    if (number - 1 === page.index) {
+      updatePageNumber();
+      return;
+    }
+    page.index = number - 1;
+    renderPage();
+  }
+  field.addEventListener('input', () => {
+    if (!status.classList.contains('is-error')) return;
+    status.classList.remove('is-error');
+    status.textContent = '';
+  });
+  field.addEventListener('change', goToPage);
+  field.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    goToPage();
+  });
+  for (const [button, step] of [[prev, -1], [next, 1]]) {
+    button.addEventListener('click', () => {
+      page.index += step;
+      renderPage();
+      if (button.disabled) (button === prev ? next : prev).focus({ preventScroll: true });
+    });
+  }
+  renderPage();
 }
 
 function parseMembers(records) {
@@ -83,6 +185,14 @@ async function loadTree(container) {
   if (!response.ok) throw new Error(`Family records HTTP ${response.status}`);
   const records = await response.json();
   const { root, members, units, depthCount } = parseMembers(records.members);
+  const media = [];
+  for (const item of records.media ?? []) {
+    if (typeof item.src !== 'string' || !['photo', 'video'].includes(item.type)) continue;
+    let url;
+    try { url = new URL(item.src, recordsUrl); } catch { continue; }
+    if (url.origin !== recordsUrl.origin || !['http:', 'https:'].includes(url.protocol)) continue;
+    media.push({ ...item, url: url.href });
+  }
 
   const view = find('[data-family-interactive]');
   const viewport = find('[data-family-viewport]');
@@ -92,12 +202,15 @@ async function loadTree(container) {
   const lines = find('[data-family-lines]');
   const generationSelect = find('[data-family-generation]');
   const branchSelect = find('[data-family-branch]');
+  const bioDialog = find('[data-bio-dialog]');
   const pager = find('[data-family-pager]');
   const prev = find('[data-generation-step="-1"]');
   const next = find('[data-generation-step="1"]');
   const orientationButtons = container.querySelectorAll('[data-orientation]');
   const memberViewButtons = container.querySelectorAll('[data-member-view]');
   const state = { orientation: 'horizontal', member: root.id, memberView: 'timeline', start: 0 };
+  const memoryPages = { album: { index: 0 }, timeline: { index: 0 } };
+  let memoryMember;
   const collapsed = new Set();
   const branchRoute = new Map();
   try {
@@ -106,9 +219,29 @@ async function loadTree(container) {
     // The controls also work when storage is unavailable.
   }
 
-  const count = find('[data-family-count]');
-  count.textContent = `共 ${depthCount} 代 · ${members.size} 位成员`;
-  count.hidden = false;
+  const partners = new Set();
+  let deceasedCount = 0;
+  for (const member of members.values()) {
+    if (member.partner) partners.add(member.partner);
+    if (member.deceased === true) deceasedCount += 1;
+  }
+  let kinCount = 0;
+  for (const member of members.values()) {
+    if (!partners.has(member.id)) kinCount += 1;
+  }
+  const affineCount = members.size - kinCount;
+  const livingCount = members.size - deceasedCount;
+  find('[data-family-count]').textContent = `共 ${depthCount} 代 · ${members.size} 位成员`;
+  find('[data-family-kin]').textContent = String(kinCount);
+  find('[data-family-affine]').textContent = String(affineCount);
+  find('[data-family-living]').textContent = String(livingCount);
+  find('[data-family-deceased]').textContent = String(deceasedCount);
+  setShare(find('[data-family-kin-bar]'), kinCount);
+  setShare(find('[data-family-affine-bar]'), affineCount);
+  setShare(find('[data-family-living-bar]'), livingCount);
+  setShare(find('[data-family-deceased-bar]'), deceasedCount);
+  find('[data-family-total]').hidden = false;
+  find('[data-family-pairs]').hidden = false;
   const familyUnits = [...new Set(units.values())];
   for (let depth = 0; depth < depthCount; depth++) {
     const option = element('option', '', generationName(depth));
@@ -227,17 +360,25 @@ async function loadTree(container) {
     drawConnections();
   }
 
-  function addNode(member, box) {
+  function addNode(member, box, people) {
     const card = element('div', 'family-node');
     Object.assign(card.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.right - box.left}px`, height: `${box.bottom - box.top}px` });
-    const people = member.partner ? [member, members.get(member.partner)] : [member];
     for (const person of people) {
       const button = element('button', 'family-person');
       button.type = 'button';
       button.dataset.familyMember = person.id;
-      button.setAttribute('aria-label', [person.name, generationName(member.depth), person.role, member.parent && `${members.get(member.parent).name}支系`].filter(Boolean).join('，'));
+      const deceased = person.deceased === true;
+      button.toggleAttribute('data-deceased', deceased);
+      button.setAttribute('aria-label', [
+        person.name,
+        deceased && '已故',
+        generationName(member.depth),
+        person.role,
+        member.parent && `${members.get(member.parent).name}支系`
+      ].filter(Boolean).join('，'));
       button.append(element('span', 'family-person-name', person.name));
       if (person.role) button.append(element('span', 'family-role', person.role));
+      if (deceased) button.append(element('span', 'family-deceased-mark', '已故'));
       button.addEventListener('click', () => {
         state.member = person.id;
         highlightSelection();
@@ -281,7 +422,7 @@ async function loadTree(container) {
     const touch = window.matchMedia('(pointer: coarse)').matches;
     const buttonSize = touch ? 44 : 28;
     const connectorSpace = buttonSize + 8;
-    const possibleColumns = Math.max(1, Math.floor(available / (connectorSpace + 55)));
+    const possibleColumns = Math.max(1, Math.floor(available / (connectorSpace + 64)));
     const pageColumns = available < 500 ? Math.min(3, possibleColumns) : possibleColumns;
     const columns = vertical ? branchDepth : Math.min(branchDepth, pageColumns);
     const maxStart = branchDepth - columns;
@@ -302,12 +443,12 @@ async function loadTree(container) {
     labelLayer.replaceChildren();
 
     const railWidth = 51;
-    const levelStep = touch ? 144 : 104;
-    const laneStep = touch ? 99 : 67;
+    const levelStep = touch ? 144 : 110;
     const width = vertical ? Math.max(available, railWidth + lanes * 113) : available;
-    const height = vertical ? branchDepth * levelStep + connectorSpace / 2 : Math.max(180, lanes * laneStep + 43);
     const laneWidth = (width - railWidth) / lanes;
     const columnWidth = width / columns;
+    const laneStep = touch ? 99 : (columnWidth - connectorSpace < 100 ? 78 : 67);
+    const height = vertical ? branchDepth * levelStep + connectorSpace / 2 : Math.max(180, lanes * laneStep + 43);
     chart.style.width = `${width}px`;
     chart.style.height = `${height}px`;
     chart.dataset.direction = state.orientation;
@@ -332,7 +473,11 @@ async function loadTree(container) {
         : (member.depth - start + .5) * columnWidth - buttonSize / 2;
       const y = vertical ? levelStep / 2 + member.depth * levelStep : 43 + (lane + .5) * laneStep;
       const nodeWidth = Math.min(vertical ? laneWidth - 14 : columnWidth - connectorSpace, 136);
-      const nodeHeight = member.partner ? (touch ? 92 : 56) : (touch ? 46 : 35);
+      const people = member.partner ? [member, members.get(member.partner)] : [member];
+      let nodeHeight = member.partner ? (touch ? 92 : 56) : (touch ? 46 : 35);
+      if (!touch && nodeWidth < 100 && people.some(person => person.deceased === true)) {
+        nodeHeight += member.partner ? 16 : 11;
+      }
       const box = { x, y, left: x - nodeWidth / 2, right: x + nodeWidth / 2, top: y - nodeHeight / 2, bottom: y + nodeHeight / 2 };
       if (scopedChildren(member).length) {
         box.branch = vertical
@@ -340,7 +485,7 @@ async function loadTree(container) {
           : { x: box.right + connectorSpace / 2, y, joint: box.right + connectorSpace * .75 };
       }
       placements.set(member.id, box);
-      addNode(member, box);
+      addNode(member, box, people);
     }
     highlightSelection();
     const anchorBox = anchor && placements.get(anchor.id);
@@ -355,24 +500,20 @@ async function loadTree(container) {
   function mediaItems(items) {
     const gallery = element('ul', 'family-gallery');
     for (const item of items) {
-      if (typeof item.src !== 'string' || !['photo', 'video'].includes(item.type)) continue;
-      let url;
-      try { url = new URL(item.src, recordsUrl); } catch { continue; }
-      if (url.origin !== recordsUrl.origin || !['http:', 'https:'].includes(url.protocol)) continue;
       const card = element('li');
       const title = item.title || (item.type === 'photo' ? '照片' : '视频');
       if (item.type === 'photo') {
         const link = element('a');
-        link.href = url.href;
+        link.href = item.url;
         const picture = element('img');
-        picture.src = url.href;
+        picture.src = item.url;
         picture.alt = title;
         picture.loading = 'lazy';
         link.append(picture);
         card.append(link);
       } else {
         const player = element('video');
-        player.src = url.href;
+        player.src = item.url;
         player.controls = true;
         player.preload = 'none';
         player.setAttribute('aria-label', title);
@@ -384,35 +525,55 @@ async function loadTree(container) {
     return gallery;
   }
 
+  function eventItems(events) {
+    const list = document.createDocumentFragment();
+    for (const event of events) {
+      const details = element('details', 'family-event');
+      details.append(element('summary', '', [event.date, event.title].filter(Boolean).join('　')));
+      if (event.summary) details.append(element('p', '', event.summary));
+      const attachments = media.filter(item => item.event === event.id);
+      if (attachments.length) {
+        const gallery = element('div');
+        paginate(gallery, attachments, { pageSize: 6, label: '记事附件', renderItems: mediaItems });
+        details.append(gallery);
+      }
+      list.append(details);
+    }
+    return list;
+  }
+
   function renderMemories() {
+    if (memoryMember !== state.member) {
+      memoryMember = state.member;
+      memoryPages.album.index = memoryPages.timeline.index = 0;
+    }
     for (const button of memberViewButtons) {
       button.setAttribute('aria-pressed', String(state.memberView === button.dataset.memberView));
     }
     const timeline = find('[data-member-timeline]');
     const album = find('[data-member-album]');
+    const pagerHost = find('[data-member-pager]');
+    pagerHost.replaceChildren();
     timeline.hidden = state.memberView !== 'timeline';
     album.hidden = state.memberView !== 'album';
     const recordsForMember = (records.events ?? []).filter(event => event.members?.includes(state.member));
-    const media = records.media ?? [];
     if (timeline.hidden) {
       timeline.replaceChildren();
       const eventIds = new Set(recordsForMember.map(event => event.id));
-      const gallery = mediaItems(media.filter(item => eventIds.has(item.event) || item.members?.includes(state.member)));
-      album.replaceChildren(gallery.childElementCount ? gallery : element('p', '', '暂无照片或视频。'));
+      const items = media.filter(item => eventIds.has(item.event) || item.members?.includes(state.member));
+      if (items.length) paginate(album, items, { pageSize: 6, label: '相册', renderItems: mediaItems, page: memoryPages.album, pagerHost });
+      else album.replaceChildren(element('p', '', '暂无照片或视频。'));
       return;
     }
     album.replaceChildren();
-    timeline.replaceChildren();
     const events = recordsForMember.sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
-    for (const event of events) {
-      const details = element('details', 'family-event');
-      details.append(element('summary', '', [event.date, event.title].filter(Boolean).join('　')));
-      if (event.summary) details.append(element('p', '', event.summary));
-      const gallery = mediaItems(media.filter(item => item.event === event.id));
-      if (gallery.childElementCount) details.append(gallery);
-      timeline.append(details);
-    }
-    if (!events.length) timeline.append(element('p', '', '暂无生平记事。'));
+    if (events.length) paginate(timeline, events, { pageSize: 10, label: '生平记事', renderItems: eventItems, page: memoryPages.timeline, pagerHost });
+    else timeline.replaceChildren(element('p', '', '暂无生平记事。'));
+  }
+
+  function updateBioPreview() {
+    const preview = find('[data-bio-preview]');
+    if (preview) find('[data-bio-open]').hidden = preview.scrollHeight <= preview.clientHeight + 1;
   }
 
   function renderMember() {
@@ -422,13 +583,13 @@ async function loadTree(container) {
     const parent = person === unit ? members.get(unit.parent) : null;
     find('[data-member-generation]').textContent = [generationName(unit.depth), person.role].filter(Boolean).join(' · ');
     find('[data-member-name]').textContent = person.name;
+    find('[data-member-deceased]').hidden = person.deceased !== true;
     const fields = [
       ['出生年月', person.birth || '待补录'],
       ['农历生日', person.lunar || '待补录'],
       ['父母', parent && [parent.name, members.get(parent.partner)?.name].filter(Boolean).join('、')],
       ['配偶', partner?.name],
-      ['子女', unit.children.map(child => [child.role, child.name].filter(Boolean).join(' ')).join('、')],
-      ['简介', person.bio || '待补录']
+      ['子女', unit.children.map(child => [child.role, child.name].filter(Boolean).join(' ')).join('、')]
     ];
     const facts = find('[data-member-facts]');
     facts.replaceChildren();
@@ -438,6 +599,26 @@ async function loadTree(container) {
       row.append(element('dt', '', label), element('dd', '', value));
       facts.append(row);
     }
+    const bio = element('div');
+    const bioValue = element('dd');
+    const preview = element('p', 'family-bio-preview', person.bio || '待补录');
+    preview.dataset.bioPreview = '';
+    const readMore = element('button', 'family-bio-open', '查看全文');
+    readMore.dataset.bioOpen = '';
+    readMore.type = 'button';
+    readMore.hidden = true;
+    readMore.setAttribute('aria-haspopup', 'dialog');
+    readMore.addEventListener('click', () => {
+      find('[data-bio-title]').textContent = `${person.name}的简介`;
+      const fullBio = find('[data-bio-full]');
+      fullBio.textContent = person.bio;
+      bioDialog.showModal();
+      fullBio.scrollTop = 0;
+    });
+    bioValue.append(preview, readMore);
+    bio.append(element('dt', '', '简介'), bioValue);
+    facts.append(bio);
+    updateBioPreview();
     renderMemories();
   }
 
@@ -465,6 +646,7 @@ async function loadTree(container) {
   }
   for (const button of memberViewButtons) {
     button.addEventListener('click', () => {
+      if (state.memberView === button.dataset.memberView) return;
       state.memberView = button.dataset.memberView;
       renderMemories();
     });
@@ -473,6 +655,7 @@ async function loadTree(container) {
   view.hidden = false;
   renderChart({ follow: true });
   renderMember();
+  new ResizeObserver(updateBioPreview).observe(find('.family-summary'));
   find('[data-family-fallback]').hidden = true;
   let lastWidth = viewport.clientWidth;
   new ResizeObserver(() => {

@@ -49,7 +49,7 @@
 .family-tree :is(h2, h3, p, dl, dd) { margin: 0; }
 .family-tree a { color: var(--family-accent); text-decoration: underline; text-underline-offset: 3px; }
 .family-tree :focus-visible { outline: 2px solid var(--family-accent); outline-offset: 2px; }
-.family-tree :is(button, select) {
+.family-tree :is(button, select, .family-page-number) {
   font: inherit;
   color: inherit;
   border: 1px solid var(--family-border);
@@ -66,16 +66,92 @@
   background: var(--family-accent-bg);
 }
 
-.family-heading, .family-toolbar {
+.family-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 9px 14px;
   padding: 10px clamp(9px, 2vw, 20px);
 }
-.family-heading { justify-content: space-between; border-bottom: 1px solid var(--family-border); }
+.family-heading {
+  padding: 10px clamp(9px, 2vw, 20px);
+  border-bottom: 1px solid var(--family-border);
+}
 .family-heading h2 { font: 650 1.55rem/1.3 SimSun, "Songti SC", serif; }
-.family-heading p, .family-scroll-hint { font-size: 13px; color: var(--family-muted); }
+.family-summary-total, .family-scroll-hint { font-size: 13px; color: var(--family-muted); }
+.family-summary-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 18px;
+}
+.family-summary-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin-top: 2px;
+}
+.family-tree .family-summary-total button {
+  min-height: 28px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--family-accent);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.family-tree .family-summary-total button[aria-expanded="true"] { text-decoration-thickness: 2px; }
+.family-kinship-note {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 2px 0;
+  padding: 6px 10px;
+  border: 1px solid var(--family-border);
+  border-radius: 8px;
+  background: var(--family-card);
+  font-size: 12px;
+}
+.family-kinship-note:not(.is-open) { visibility: hidden; }
+.family-kinship-note dl { display: grid; gap: 2px; max-width: 100%; }
+.family-kinship-note dl div {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, max-content);
+  gap: 6px;
+  align-items: baseline;
+  max-width: 100%;
+}
+.family-kinship-note dt { margin: 0; font-weight: 500; }
+.family-kinship-note dd { min-width: 0; color: var(--family-muted); overflow-wrap: break-word; }
+.family-summary-pairs { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 10px; }
+.family-summary-pair { flex: 1 1 200px; min-width: 0; }
+.family-summary-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--family-muted);
+  font-size: 13px;
+}
+.family-summary-num { color: var(--family-ink); font-weight: 500; }
+.family-summary-labels .is-complement { color: var(--family-accent); text-align: right; }
+.family-summary-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--family-border);
+}
+.family-summary-major { background: var(--family-line); }
+.family-summary-minor { background: var(--family-accent); }
+@media (max-width: 640px) {
+  .family-summary-top { grid-template-columns: minmax(0, 1fr); }
+  .family-kinship-note:not(.is-open) { display: none; }
+}
 .family-tree [data-family-status] { padding: 10px; }
 .family-tree [data-family-fallback] { max-width: 100%; height: auto; }
 .family-orientation, .family-profile-tabs { display: flex; gap: 5px; }
@@ -169,6 +245,21 @@
 }
 .family-node .family-person:hover { color: var(--family-accent); }
 .family-role { color: var(--family-muted); font-size: 11px; font-weight: 500; white-space: nowrap; }
+.family-node .family-person[data-deceased] {
+  background: color-mix(in srgb, var(--family-card), var(--family-line) 16%);
+}
+.family-deceased-mark {
+  padding: 0 2px;
+  border: 1px solid var(--family-line);
+  border-radius: 4px;
+  color: var(--family-ink);
+  background: var(--family-card);
+  font-size: 11px;
+  line-height: 1.1;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.family-summary-heading .family-deceased-mark { padding: 1px 5px; }
 
 .family-profile {
   display: grid;
@@ -177,8 +268,9 @@
   padding: 12px clamp(9px, 2vw, 20px);
   scroll-margin-top: 72px;
 }
-.family-summary > p, .family-memories p { color: var(--family-muted); font-size: 13px; }
-.family-summary h3 { margin-bottom: 5px; font-size: 20px; }
+.family-summary-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 5px; }
+.family-member-generation, .family-memories p { color: var(--family-muted); font-size: 13px; }
+.family-summary-heading h3 { font-size: 20px; }
 .family-summary dl div {
   display: grid;
   grid-template-columns: 4.5em minmax(0, 1fr);
@@ -188,10 +280,63 @@
 }
 .family-summary dt { color: var(--family-muted); font-weight: 500; }
 .family-summary dd { overflow-wrap: anywhere; }
-.family-profile-tabs { margin-bottom: 8px; }
+.family-bio-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+.family-tree .family-bio-open { margin-top: 4px; color: var(--family-accent); }
+.family-bio-dialog {
+  width: min(calc(100% - 24px), 560px);
+  max-height: min(75vh, 520px);
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid var(--family-border);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--family-ink);
+  background: var(--family-paper);
+}
+.family-bio-dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+.family-bio-dialog::backdrop { background: rgb(0 0 0 / 50%); }
+.family-bio-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.family-bio-dialog-header h3 { overflow-wrap: anywhere; font-size: 18px; }
+.family-bio-dialog-header button { white-space: nowrap; }
+.family-bio-full { min-height: 0; overflow: auto; overscroll-behavior: contain; white-space: pre-wrap; overflow-wrap: anywhere; }
+.family-memories-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.family-memories-header [data-member-pager] { margin-inline-start: auto; max-width: 100%; }
+.family-memories-header [data-member-pager]:empty { display: none; }
+.family-memory-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.family-memory-pager button { padding-inline: 8px; }
+.family-page-range { display: inline-flex; align-items: center; gap: 4px; color: var(--family-muted); white-space: nowrap; }
+.family-tree .family-page-number { min-width: 40px; padding-inline: 4px; text-align: center; appearance: textfield; }
+.family-page-number::-webkit-inner-spin-button, .family-page-number::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.family-tree .family-page-status { color: var(--family-accent); text-align: end; }
+.family-page-status:not(.is-error) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .family-event { border-top: 1px solid var(--family-border); padding-block: 6px; }
 .family-event summary { cursor: pointer; font-weight: 600; }
 .family-event > p { margin-block: 5px; }
+.family-event .family-memory-pagination { margin-block: 6px 8px; }
 .family-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
@@ -208,7 +353,9 @@
   .family-toolbar a { margin-inline-start: 0; }
 }
 @media (pointer: coarse) {
-  .family-tree :is(.family-toolbar, .family-pager, .family-profile-tabs) :is(button, select) { min-height: 44px; }
+  .family-tree :is(.family-toolbar, .family-pager, .family-profile-tabs, .family-memory-pager) :is(button, select, .family-page-number) { min-height: 44px; }
+  .family-tree .family-page-number { min-width: 44px; font-size: 16px; }
+  .family-tree :is(.family-bio-open, .family-bio-dialog button) { min-height: 44px; }
   .family-chart .family-toggle { width: 44px; height: 44px; }
   .family-toggle-symbol { width: 21px; height: 21px; }
 }

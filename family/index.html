@@ -21,8 +21,8 @@
 <meta property="og:url" content="http://example.com/family/index.html">
 <meta property="og:site_name" content="王海斌-胡惠莉家庭记录">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-12-16T09:39:55.117Z">
-<meta property="article:modified_time" content="2026-12-16T09:39:55.117Z">
+<meta property="article:published_time" content="2026-12-16T10:33:21.029Z">
+<meta property="article:modified_time" content="2026-12-16T10:33:21.029Z">
 <meta property="article:author" content="fly542">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -57,6 +57,10 @@
 
 
 
+  
+    <link rel="stylesheet" href="/css/section-header.css">
+    <script type="module" src="/js/section-header.js"></script>
+  
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
@@ -79,118 +83,91 @@
 <body>
   
 
-  <header>
+  
     
-
-<div class="header-inner" style="height: 60vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>王海斌-胡惠莉家庭记录</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
+<header class="section-header" data-section-header>
+  <nav class="section-nav" data-section-nav aria-label="主导航">
+    <div class="section-nav-inner">
+      <a class="section-brand" href="/">王海斌-胡惠莉家庭记录</a>
+      <button class="section-icon-button section-menu-button" type="button" data-section-menu-button
+              aria-expanded="false" aria-controls="section-navigation" aria-label="切换导航">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <ul class="section-menu" id="section-navigation">
         
           
           
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
+          <li><a href="/" >
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h5v-6h4v6h5V9"/></svg>
+            
+            首页
+          </a></li>
         
           
           
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/family/">
-                <i class="iconfont icon-category-fill"></i>
-                <span>王氏家谱</span>
-              </a>
-            </li>
-          
+          <li><a href="/family/" aria-current="page">
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM4 16h6v5H4zM14 16h6v5h-6zM12 8v4m-5 4v-4h10v4"/></svg>
+            
+            王氏家谱
+          </a></li>
         
           
           
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/grades/">
-                <i class="iconfont icon-chart"></i>
-                <span>成绩趋势</span>
-              </a>
-            </li>
-          
+          <li><a href="/grades/" >
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-5m6 5V8m6 9V3"/></svg>
+            
+            成绩趋势
+          </a></li>
         
           
           
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
+          <li><a href="/about/" >
+            
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1z"/></svg>
+            
+            关于
+          </a></li>
         
         
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
+          <li><button class="section-icon-button" type="button" data-section-search aria-label="搜索" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+          </button></li>
         
         
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
+          <li><button class="section-icon-button" type="button" data-section-theme aria-label="深色模式" aria-pressed="false">
+            <svg class="section-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>
+            <svg class="section-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+          </button></li>
         
       </ul>
     </div>
-  </div>
-</nav>
+  </nav>
 
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="王氏家谱"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
+  <div class="section-banner">
+    <img class="section-banner-image" src="/img/default.png" alt="" loading="eager">
+    <div class="section-banner-content">
+      <h1>王氏家谱</h1>
+      <p class="section-banner-caption" ></p>
     </div>
   </div>
-</div>
 
-</div>
+  
+    <dialog class="section-search" data-section-search-dialog data-index-url="/local-search.xml" aria-labelledby="section-search-title">
+      <div class="section-search-heading">
+        <h2 id="section-search-title">站内搜索</h2>
+        <button type="button" data-section-search-close>关闭</button>
+      </div>
+      <label>关键词 <input type="search" data-section-search-input autofocus></label>
+      <p data-section-search-status role="status"></p>
+      <ul data-section-search-results></ul>
+    </dialog>
+  
+</header>
 
-  </header>
+  
 
   <main>
     
@@ -211,9 +188,50 @@
 
 <section class="family-tree" data-family-tree data-records-url="/family/records.json" aria-labelledby="family-tree-title">
   <div class="family-heading">
-    <div>
-      <h2 id="family-tree-title">王氏家谱</h2>
-      <p data-family-count hidden></p>
+    <div class="family-summary">
+      <div class="family-summary-top">
+        <div class="family-summary-intro">
+          <h2 id="family-tree-title">王氏家谱</h2>
+          <p class="family-summary-total" data-family-total hidden>
+            <span data-family-count></span>
+            <button type="button" data-family-note-toggle aria-expanded="false" aria-controls="family-kinship-note">查看说明</button>
+          </p>
+        </div>
+        <div id="family-kinship-note" class="family-kinship-note" role="region" aria-label="说明" aria-hidden="true">
+          <dl>
+            <div>
+              <dt>本族</dt>
+              <dd>王友林及其子孙，包括女儿和女儿的子女，不包括配偶。</dd>
+            </div>
+            <div>
+              <dt>姻亲</dt>
+              <dd>娶进门的夫人，以及女儿的丈夫。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="family-summary-pairs" data-family-pairs hidden>
+        <div class="family-summary-pair">
+          <div class="family-summary-labels">
+            <span>本族 <span class="family-summary-num" data-family-kin></span> 位</span>
+            <span class="is-complement">姻亲 <span class="family-summary-num" data-family-affine></span> 位</span>
+          </div>
+          <div class="family-summary-bar" aria-hidden="true">
+            <span class="family-summary-major" data-family-kin-bar></span>
+            <span class="family-summary-minor" data-family-affine-bar></span>
+          </div>
+        </div>
+        <div class="family-summary-pair">
+          <div class="family-summary-labels">
+            <span>在世 <span class="family-summary-num" data-family-living></span> 位</span>
+            <span class="is-complement">已故 <span class="family-summary-num" data-family-deceased></span> 位</span>
+          </div>
+          <div class="family-summary-bar" aria-hidden="true">
+            <span class="family-summary-major" data-family-living-bar></span>
+            <span class="family-summary-minor" data-family-deceased-bar></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <p data-family-status role="status" hidden></p>
@@ -247,19 +265,34 @@
 
     <section class="family-profile" id="family-member-profile" aria-labelledby="family-member-name" tabindex="-1">
       <div class="family-summary" aria-live="polite">
-        <p data-member-generation></p>
-        <h3 id="family-member-name" data-member-name></h3>
+        <div class="family-summary-heading">
+          <h3 id="family-member-name" data-member-name></h3>
+          <span class="family-deceased-mark" data-member-deceased hidden>已故</span>
+          <span class="family-member-generation" data-member-generation></span>
+        </div>
         <dl data-member-facts></dl>
       </div>
       <div class="family-memories">
-        <div class="family-profile-tabs" role="group" aria-label="成员资料视图">
-          <button type="button" data-member-view="timeline" aria-controls="family-member-timeline" aria-pressed="true">生平记事</button>
-          <button type="button" data-member-view="album" aria-controls="family-member-album" aria-pressed="false">相册</button>
+        <div class="family-memories-header">
+          <div class="family-profile-tabs" role="group" aria-label="成员资料视图">
+            <button type="button" data-member-view="timeline" aria-controls="family-member-timeline" aria-pressed="true">生平记事</button>
+            <button type="button" data-member-view="album" aria-controls="family-member-album" aria-pressed="false">相册</button>
+          </div>
+          <div data-member-pager></div>
         </div>
         <div id="family-member-timeline" data-member-timeline></div>
         <div id="family-member-album" data-member-album hidden></div>
       </div>
     </section>
+    <dialog class="family-bio-dialog" data-bio-dialog aria-labelledby="family-bio-title">
+      <div class="family-bio-dialog-header">
+        <h3 id="family-bio-title" data-bio-title></h3>
+        <form method="dialog">
+          <button type="submit" autofocus>关闭</button>
+        </form>
+      </div>
+      <div class="family-bio-full" data-bio-full tabindex="0" role="region" aria-label="简介全文"></div>
+    </dialog>
   </div>
 </section>
 
@@ -283,28 +316,6 @@
         <i class="iconfont icon-arrowup" aria-hidden="true"></i>
       </a>
     
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
 
     
 
@@ -365,8 +376,6 @@
 
 
 
-
-  <script  src="/js/local-search.js" ></script>
 
 
 
