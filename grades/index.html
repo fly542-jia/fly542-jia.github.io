@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>成绩趋势 - 王海斌-胡惠莉家庭记录</title>
+  <link rel="icon" href="/img/fluid.png">
+  <link rel="stylesheet" href="/grades/grades.css">
+  <script type="module" src="/grades/grades.js"></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <nav class="grades-nav" aria-label="主导航">
+    <div class="grades-nav-inner">
+      <a class="grades-brand" href="/">王海斌-胡惠莉家庭记录</a>
+      <ul>
+        
+          
+          
+          <li><a href="/" >首页</a></li>
+        
+          
+          
+          <li><a href="/grades/" aria-current="page">成绩趋势</a></li>
+        
+          
+          
+          <li><a href="/about/" >关于</a></li>
+        
+      </ul>
+    </div>
+  </nav>
+
+  <header class="grades-banner">
+    <h1>成绩趋势</h1>
+    <p id="exam-period"></p>
+  </header>
+
+  <main class="grades-report" id="grades-main" data-records-url="/grades/records.csv" aria-busy="true">
+    <div class="grades-filters" id="grades-controls" role="group" aria-label="选择孩子和年级" hidden>
+      <label>孩子姓名 <select id="exam-student"></select></label>
+      <label>年级 <select id="exam-grade"></select></label>
+    </div>
+    <p id="exam-load-status" class="grades-status" role="status" hidden></p>
+
+    <section id="exam-report" aria-labelledby="exam-chart-title" hidden>
+      <div class="grades-metric-row">
+        <div class="grades-metrics" id="exam-metrics" role="group" aria-label="展示维度"></div>
+        <label id="exam-subject-field">科目 <select id="exam-subject"></select></label>
+      </div>
+
+      <div class="grades-chart-heading">
+        <h2 id="exam-chart-title"></h2>
+        <p id="exam-chart-context"></p>
+      </div>
+      <p id="exam-chart-empty" hidden>当前年级没有可绘制的记录。</p>
+      <div class="grades-plot-scroll" id="exam-plot-scroll" hidden>
+        <div class="grades-plot" id="exam-plot" role="group" aria-label="按考试选择趋势点">
+          <svg id="exam-drawing" aria-hidden="true"></svg>
+          <div id="exam-points"></div>
+        </div>
+      </div>
+
+      <div class="grades-detail" id="exam-detail" aria-live="polite">
+        <div><span>所选考试</span><strong id="exam-name"></strong><small id="exam-date"></small></div>
+        <div><span id="exam-value-label"></span><strong id="exam-value"></strong><small id="exam-value-context"></small></div>
+        <div id="exam-difficulty-field" hidden>
+          <span>试卷难度</span>
+          <strong id="exam-difficulty"></strong><small id="exam-difficulty-level"></small>
+          <div class="grades-difficulty-scale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div><span>较上一次</span><strong id="exam-change"></strong></div>
+      </div>
+
+      <details class="grades-history">
+        <summary>考试明细</summary>
+        <div class="grades-table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" id="exam-column-grade" hidden>年级</th>
+                <th scope="col">考试</th>
+                <th scope="col">日期</th>
+                <th scope="col" id="exam-column-metric"></th>
+                <th scope="col" id="exam-column-difficulty" hidden>难度</th>
+                <th scope="col">较上一次</th>
+              </tr>
+            </thead>
+            <tbody id="exam-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <noscript><p>请启用 JavaScript 查看成绩趋势。</p></noscript>
+  </main>
+</body>
+</html>
