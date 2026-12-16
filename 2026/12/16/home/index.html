@@ -23,12 +23,10 @@
 <meta property="og:site_name" content="王海斌-胡惠莉家庭记录">
 <meta property="og:description" content="本家谱图谱为河南省邓州市十林镇十西村四组王友林与丁桂梅夫妻及其子女的家谱信息。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/images/20241106.png">
 <meta property="article:published_time" content="2026-12-16T06:26:38.174Z">
-<meta property="article:modified_time" content="2026-12-16T06:26:38.175Z">
+<meta property="article:modified_time" content="2026-12-16T09:05:49.622Z">
 <meta property="article:author" content="fly542">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/images/20241106.png">
   
   
   
@@ -126,6 +124,18 @@
           
           
             <li class="nav-item">
+              <a class="nav-link" href="/family/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>王氏家谱</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
               <a class="nav-link" href="/grades/">
                 <i class="iconfont icon-chart"></i>
                 <span>成绩趋势</span>
@@ -213,15 +223,15 @@
 
 <div class="container-fluid nopadding-x">
   <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
+    <div class="side-col d-none d-lg-block col-lg-1">
       
 
     </div>
 
-    <div class="col-lg-8 nopadding-x-md">
+    <div class="col-lg-10 nopadding-x-md">
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
-          <article class="post-content mx-auto">
+          <article class="post-content mx-auto family-post">
             <!-- SEO header -->
             <h1 style="display: none">王氏家谱</h1>
             
@@ -229,10 +239,68 @@
               <div class="markdown-body">
                 
                 <p>本家谱图谱为<code>河南省邓州市十林镇十西村四组</code>王友林与丁桂梅夫妻及其子女的家谱信息。</p>
-<p><img src="/images/20241106.png" srcset="/img/loading.gif" lazyload alt="家谱"></p>
 
                 
               </div>
+            
+            
+              <link rel="stylesheet" href="/family/tree.css">
+<script type="module" src="/family/tree.js"></script>
+
+<section class="family-tree" data-family-tree data-records-url="/family/records.json" aria-labelledby="family-tree-title">
+  <div class="family-heading">
+    <div>
+      <h2 id="family-tree-title">王氏家谱</h2>
+      <p data-family-count hidden></p>
+    </div>
+  </div>
+  <p data-family-status role="status" hidden></p>
+  <img data-family-fallback src="/images/20241106.png" srcset="/img/loading.gif" lazyload alt="王氏家谱原图" loading="lazy">
+
+  <div data-family-interactive hidden>
+    <div class="family-toolbar">
+      <div class="family-orientation" role="group" aria-label="家谱显示方向">
+        <button type="button" data-orientation="vertical" aria-pressed="false">纵向</button>
+        <button type="button" data-orientation="horizontal" aria-pressed="true">横向</button>
+      </div>
+      <div class="family-branch-filters">
+        <label class="family-branch">代数 <select data-family-generation></select></label>
+        <label class="family-branch">支系 <select data-family-branch><option value="">全部支系</option></select></label>
+      </div>
+      <a href="#family-member-profile">成员资料</a>
+    </div>
+    <div class="family-pager" data-family-pager hidden>
+      <button type="button" data-generation-step="-1">前一代</button>
+      <span data-generation-range aria-live="polite"></span>
+      <button type="button" data-generation-step="1">后一代</button>
+    </div>
+    <p data-scroll-hint class="family-scroll-hint" hidden>左右滑动查看完整家谱，也可选择一支单独查看。</p>
+    <div class="family-viewport" data-family-viewport tabindex="0" role="region" aria-label="家谱关系图">
+      <div class="family-chart" data-family-chart>
+        <svg data-family-lines aria-hidden="true"></svg>
+        <div data-generation-labels aria-hidden="true"></div>
+        <div data-family-nodes></div>
+      </div>
+    </div>
+
+    <section class="family-profile" id="family-member-profile" aria-labelledby="family-member-name" tabindex="-1">
+      <div class="family-summary" aria-live="polite">
+        <p data-member-generation></p>
+        <h3 id="family-member-name" data-member-name></h3>
+        <dl data-member-facts></dl>
+      </div>
+      <div class="family-memories">
+        <div class="family-profile-tabs" role="group" aria-label="成员资料视图">
+          <button type="button" data-member-view="timeline" aria-controls="family-member-timeline" aria-pressed="true">生平记事</button>
+          <button type="button" data-member-view="album" aria-controls="family-member-album" aria-pressed="false">相册</button>
+        </div>
+        <div id="family-member-timeline" data-member-timeline></div>
+        <div id="family-member-album" data-member-album hidden></div>
+      </div>
+    </section>
+  </div>
+</section>
+
             
             <hr/>
             <div>
@@ -312,7 +380,7 @@
       </div>
     </div>
 
-    <div class="side-col d-none d-lg-block col-lg-2">
+    <div class="side-col d-none d-lg-block col-lg-1">
       
   <aside class="sidebar" style="margin-left: -1rem">
     <div id="toc">
