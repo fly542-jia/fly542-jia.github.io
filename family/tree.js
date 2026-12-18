@@ -3,6 +3,9 @@ import { generationName, parseMembers } from './model.mjs';
 const tree = document.querySelector('[data-family-tree]');
 
 if (tree) {
+  const status = tree.querySelector('[data-family-status]');
+  status.textContent = '正在加载互动家谱…';
+  status.hidden = false;
   const noteToggle = tree.querySelector('[data-family-note-toggle]');
   const note = tree.querySelector('#family-kinship-note');
   if (noteToggle && note) {
@@ -14,9 +17,12 @@ if (tree) {
     });
   }
   loadTree(tree).catch(error => {
-    const status = tree.querySelector('[data-family-status]');
+    tree.querySelector('[data-family-interactive]').hidden = true;
     status.textContent = '暂时无法加载互动家谱，可查看下方原家谱图。';
     status.hidden = false;
+    const fallback = tree.querySelector('[data-family-fallback]');
+    fallback.src = fallback.dataset.fallbackUrl;
+    fallback.hidden = false;
     console.error('Unable to load the family tree', error);
   });
 }
@@ -617,7 +623,7 @@ async function loadTree(container) {
   renderChart({ follow: true });
   renderMember();
   new ResizeObserver(updateBioPreview).observe(find('.family-summary'));
-  find('[data-family-fallback]').hidden = true;
+  find('[data-family-status]').hidden = true;
   let lastWidth = viewport.clientWidth;
   new ResizeObserver(() => {
     const width = viewport.clientWidth;

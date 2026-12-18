@@ -237,7 +237,10 @@
     </div>
   </div>
   <p data-family-status role="status" hidden></p>
-  <img data-family-fallback src="/images/20241106.png" srcset="/img/loading.gif" lazyload alt="王氏家谱原图" loading="lazy">
+  <img data-family-fallback data-fallback-url="/images/20241106.png" alt="王氏家谱原图" hidden>
+  <noscript>
+    <img data-family-fallback src="/images/20241106.png" alt="王氏家谱原图" loading="eager">
+  </noscript>
 
   <div data-family-interactive hidden>
     <div class="family-toolbar">
