@@ -1,3 +1,5 @@
+import { generationName, parseMembers } from './model.mjs';
+
 const tree = document.querySelector('[data-family-tree]');
 
 if (tree) {
@@ -29,11 +31,6 @@ function element(tag, className, value) {
 function setShare(bar, value) {
   bar.style.flex = `${value} 1 0px`;
   bar.style.minWidth = value > 0 ? '4px' : '0px';
-}
-
-function generationName(depth) {
-  const digit = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][depth];
-  return `第${digit ?? depth + 1}代`;
 }
 
 function paginate(container, items, { pageSize, label, renderItems, page = { index: 0 }, pagerHost = container }) {
@@ -121,47 +118,6 @@ function paginate(container, items, { pageSize, label, renderItems, page = { ind
     });
   }
   renderPage();
-}
-
-function parseMembers(records) {
-  const members = new Map(records.map(record => [record.id, { ...record, children: [] }]));
-  if (members.size !== records.length || records.some(record => !record.id || !record.name)) {
-    throw new Error('Duplicate member ID or missing member name');
-  }
-  const partnerOwners = new Map();
-  for (const member of members.values()) {
-    if (!member.partner) continue;
-    const partner = members.get(member.partner);
-    if (!partner || partner === member || partner.parent || partner.partner || partnerOwners.has(partner.id)) {
-      throw new Error('Invalid partner relationship');
-    }
-    partnerOwners.set(partner.id, member);
-  }
-  const roots = [];
-  for (const member of members.values()) {
-    if (partnerOwners.has(member.id)) continue;
-    if (member.parent) {
-      const parent = members.get(member.parent);
-      if (!parent || partnerOwners.has(parent.id)) throw new Error('Unknown parent');
-      parent.children.push(member);
-    } else {
-      roots.push(member);
-    }
-  }
-  if (roots.length !== 1) throw new Error('The family tree needs one root');
-  const [root] = roots;
-  const units = new Map();
-  let depthCount = 0;
-  function joinFamily(member, depth) {
-    member.depth = depth;
-    units.set(member.id, member);
-    if (member.partner) units.set(member.partner, member);
-    depthCount = Math.max(depthCount, depth + 1);
-    for (const child of member.children) joinFamily(child, depth + 1);
-  }
-  joinFamily(root, 0);
-  if (units.size !== members.size) throw new Error('Some members are disconnected from the family tree');
-  return { members, root, units, depthCount };
 }
 
 function arrange(root, childrenOf, lastDepth) {
